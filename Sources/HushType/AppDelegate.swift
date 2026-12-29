@@ -2807,10 +2807,16 @@ extension AppDelegate {
         let language = AppConfig.shared.language
         let options = DictationPostProcessor.Options.snapshot()
         let initialPolish = AppConfig.shared.textPolishEnabled && AppConfig.shared.autoPolishDictationEnabled
-        let tokenizer = LiveSessionTokenizer(modelID: localEngine.loadedModelID ?? AppConfig.shared.modelId)
-        let session = LocalLiveDictationSession(capture: audioCapture) { [weak engine = localEngine] samples in
+        // Parsing vocab.json takes about 0.4 s, so use the tokenizer the loaded model already holds.
+        let modelID = localEngine.loadedModelID ?? AppConfig.shared.modelId
+        let tokenizer = LiveSessionTokenizer(loader: { [weak engine = localEngine] in
+            try engine?.loadedModel?.tokenizer ?? LiveQwenRecognizer.loadTokenizer(modelID: modelID)
+        })
+        let previewStop = LivePreviewStop()
+        let session = LocalLiveDictationSession(capture: audioCapture, previewStop: previewStop) { [weak engine = localEngine] samples in
             guard let model = engine?.loadedModel else { throw LiveRecognitionError.unavailable }
-            return try LiveQwenRecognizer(model: model, tokenizer: try tokenizer.load()).transcribe(audio: samples, language: language, maxTokens: 1024)
+            return try LiveQwenRecognizer(model: model, tokenizer: try tokenizer.load()).transcribe(audio: samples, language: language, maxTokens: 1024,
+                                                                                                               shouldStop: { previewStop.isStopped })
         }
         let target = LiveInsertionTarget(stageLog: session.stageLog)
         let initialEval = EvalCapturePolicy.decide(enabled: AppConfig.shared.evalModeEnabled,

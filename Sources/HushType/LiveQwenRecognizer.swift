@@ -3,6 +3,7 @@
 // See Resources/ThirdPartyLicenses/speech-swift.txt for the upstream license.
 // Modified 2026-10-26 for atomic completion metadata in Lamitype.
 // Only return metadata and failure handling differ. Batch Local keeps using upstream.
+// The token loop is shared with batch through Qwen3ASRModel.decodeGreedily, so the draft model serves both.
 import Foundation
 import MLX
 import Qwen3ASR
@@ -25,6 +26,14 @@ enum LiveRecognitionError: LocalizedError {
         case .empty: return L10n.string("live.error.empty", fallback: "No speech was recognized.")
         }
     }
+}
+
+/// Set when the key is released, so a preview still running gives way to the final recognition.
+final class LivePreviewStop: @unchecked Sendable {
+    private let lock = NSLock()
+    private var stopped = false
+    var isStopped: Bool { lock.withLock { stopped } }
+    func set(_ value: Bool) { lock.withLock { stopped = value } }
 }
 
 /// Session-local successful-load cache; never retains the MLX model. Access
@@ -75,8 +84,10 @@ final class LiveQwenRecognizer {
         sampleRate: Int = 16000,
         language: String? = nil,
         maxTokens: Int = 448,
-        context: String? = nil
+        context: String? = nil,
+        shouldStop: () -> Bool = { false }
     ) throws -> LiveRecognition {
+        guard !shouldStop() else { throw LiveRecognitionError.incomplete }
         // Extract mel features
         let melFeatures = featureExtractor.process(audio, sampleRate: sampleRate)
 
@@ -101,7 +112,8 @@ final class LiveQwenRecognizer {
             textDecoder: textDecoder,
             language: language,
             maxTokens: maxTokens,
-            context: context
+            context: context,
+            shouldStop: shouldStop
         )
     }
 
@@ -111,7 +123,8 @@ final class LiveQwenRecognizer {
         textDecoder: QuantizedTextModel,
         language: String?,
         maxTokens: Int,
-        context: String? = nil
+        context: String? = nil,
+        shouldStop: () -> Bool = { false }
     ) throws -> LiveRecognition {
         // Special token IDs
         let imStartId = 151644
@@ -178,43 +191,9 @@ final class LiveQwenRecognizer {
 
         inputEmbeds = concatenated([beforeAudio, audioEmbedsTyped, afterAudio], axis: 1)
 
-        // Initialize KV cache
-        var cache: [(MLXArray, MLXArray)]? = nil
-
-        // Generate tokens
-        var generatedTokens: [Int32] = []
-
-        // First pass: process the full input embeddings
-        var (hiddenStates, newCache) = textDecoder(inputsEmbeds: inputEmbeds, cache: cache)
-        cache = newCache
-
-        // Get logits from the last position using embedding as LM head (tied weights)
-        let seqLen = hiddenStates.dim(1)
-        let lastHidden = hiddenStates[0..., (seqLen-1)..<seqLen, 0...]
-        var logits = textDecoder.embedTokens.asLinear(lastHidden)
-        var nextToken = argMax(logits, axis: -1).squeezed().item(Int32.self)
-        generatedTokens.append(nextToken)
-
-        // Continue generating
-        for _ in 1..<maxTokens {
-            // Check for EOS
-            if nextToken == Int32(Qwen3ASRTokens.eosTokenId) {
-                break
-            }
-
-            // Get embedding for the new token
-            let tokenEmbeds = textDecoder.embedTokens(MLXArray([nextToken]).expandedDimensions(axis: 0))
-
-            // Forward pass with cache
-            (hiddenStates, newCache) = textDecoder(inputsEmbeds: tokenEmbeds, cache: cache)
-            cache = newCache
-
-            // Get next token
-            let lastHiddenNext = hiddenStates[0..., (-1)..., .ellipsis]
-            logits = textDecoder.embedTokens.asLinear(lastHiddenNext)
-            nextToken = argMax(logits, axis: -1).squeezed().item(Int32.self)
-            generatedTokens.append(nextToken)
-        }
+        let generatedTokens = model.decodeGreedily(
+            inputEmbeds: inputEmbeds, audioRange: audioStartIndex..<audioEndIndex, maxTokens: maxTokens,
+            shouldStop: shouldStop)
 
         let rawText = tokenizer.decode(tokens: generatedTokens.map { Int($0) })
         let text: String

@@ -1,5 +1,5 @@
 {
-  "originHash" : "7de86edfbf79321e140d2ab3dfc1454cb2b0000bdacd88572229e58e655290f5",
+  "originHash" : "62734a49c8d6d6b7fb0788aad79d3e1a3ba6382b3c204520cb6f53b36a392aa2",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -62,14 +62,6 @@
       "state" : {
         "revision" : "f41475771f65379ca10852c95119a7f53f0de5a5",
         "version" : "3.1.2"
-      }
-    },
-    {
-      "identity" : "speech-swift",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/felixfu824/speech-swift.git",
-      "state" : {
-        "revision" : "a442079f7f6feba852983479c9b8bffda123513c"
       }
     },
     {

@@ -129,6 +129,8 @@ final class Qwen3TranscriptionEngine: TranscriptionEngine {
             progressHandler: progressHandler
         )
         try Task.checkCancellation()
+        newModel.warmUp()
+        try Task.checkCancellation()
         guard commitSwitch(newModel, modelID: modelID, generation: generation) else {
             throw CancellationError()
         }
@@ -251,7 +253,7 @@ final class Qwen3TranscriptionEngine: TranscriptionEngine {
         inFlightModelID = modelId
         log.info("Loading model: \(modelId)")
         let task = Task { [weak self] in
-            try await Qwen3ASRModel.fromPretrained(
+            let model = try await Qwen3ASRModel.fromPretrained(
                 modelId: modelId,
                 progressHandler: { progress, description in
                     self?.publishLoadProgress(
@@ -261,6 +263,12 @@ final class Qwen3TranscriptionEngine: TranscriptionEngine {
                     )
                 }
             )
+            try Task.checkCancellation()
+            // Before the model is shared, so nothing else can be using it.
+            let started = CFAbsoluteTimeGetCurrent()
+            model.warmUp()
+            log.info("Warm-up took \(Int((CFAbsoluteTimeGetCurrent() - started) * 1000), privacy: .public)ms")
+            return model
         }
         inFlightLoad = task
         return PreparedLoad(task: task, generation: generation, replayProgress: replayProgress)

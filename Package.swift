@@ -8,7 +8,7 @@ let package = Package(
     platforms: [.macOS(.v15)],
     dependencies: [
         .package(url: "https://github.com/sindresorhus/Settings", from: "3.1.2"),
-        .package(url: "https://github.com/felixfu824/speech-swift.git", revision: "a442079f7f6feba852983479c9b8bffda123513c"),
+        .package(path: "../speech-swift"),
         // Direct mlx-swift dep so live caption can bound the GPU buffer cache
         // (MLX.GPU.set(cacheLimit:) / clearCache) — speech-swift transitively
         // depends on the same version, so SwiftPM resolves a single copy.

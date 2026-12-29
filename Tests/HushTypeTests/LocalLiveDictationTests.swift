@@ -24,6 +24,36 @@ private final class LiveTestDriver: CaptureDriver {
 }
 
 final class LocalLiveDictationTests: XCTestCase {
+    /// Releasing the key ends a running preview at once, and the final recognition is not cut short.
+    @MainActor
+    func testReleaseStopsTheRunningPreviewButNotTheFinal() async throws {
+        var clock: Double = 0
+        let stop = LivePreviewStop(), previewStarted = expectation(description: "preview"), done = expectation(description: "final")
+        let driver = LiveTestDriver(), capture = AudioCaptureService(makeDriver: { driver })
+        var calls = 0, stoppedDuring: [Bool] = []
+        let session = LocalLiveDictationSession(capture: capture, now: { clock }, isSecure: { false },
+                                                acquireOwnership: { _ in true }, releaseOwnership: { _ in }, previewStop: stop) { _ in
+            calls += 1
+            if calls == 1 {
+                previewStarted.fulfill()
+                let limit = Date().addingTimeInterval(5)
+                while !stop.isStopped, Date() < limit { usleep(1_000) }
+            }
+            stoppedDuring.append(stop.isStopped)
+            return LiveRecognition(text: calls == 1 ? "partial" : "whole", generatedTokens: 2, endedByEOS: calls > 1)
+        }
+        var results: [String] = []
+        session.onResult = { text, _ in results.append(text); done.fulfill() }
+        session.prepareFinal = { $0 }
+        XCTAssertTrue(try session.start(automaticTicks: false))
+        driver.emit(32_000); clock = 2; session.tick()
+        await fulfillment(of: [previewStarted], timeout: 5)
+        session.release()
+        await fulfillment(of: [done], timeout: 10)
+        XCTAssertEqual(stoppedDuring, [true, false])
+        XCTAssertEqual(results, ["whole"]); XCTAssertEqual(session.draft, "")
+    }
+
     @MainActor
     func testCapClosesProducerAtExactly960000AndLateFailureCannotEraseAudio() throws {
         let driver = LiveTestDriver(), capture = AudioCaptureService(makeDriver: { driver })

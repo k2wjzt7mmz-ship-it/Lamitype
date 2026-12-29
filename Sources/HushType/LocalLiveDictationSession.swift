@@ -43,6 +43,7 @@ final class LocalLiveDictationSession {
     private let acquireOwnership: @MainActor (UUID) -> Bool
     private let releaseOwnership: @MainActor (UUID) -> Void
     private let recognize: ([Float]) throws -> LiveRecognition
+    private let previewStop: LivePreviewStop
     let isSecure: () -> Bool
     var onUpdate: (() -> Void)?
     var onTap: (() -> Void)?
@@ -61,8 +62,10 @@ final class LocalLiveDictationSession {
          isSecure: @escaping () -> Bool = { SecureInputProbe.isActive() },
          acquireOwnership: @escaping @MainActor (UUID) -> Bool = { LocalLiveOwnership.acquire($0) },
          releaseOwnership: @escaping @MainActor (UUID) -> Void = { LocalLiveOwnership.release($0) },
+         previewStop: LivePreviewStop = LivePreviewStop(),
          recognize: @escaping ([Float]) throws -> LiveRecognition) {
         self.capture = capture; self.now = now; self.isSecure = isSecure; self.recognize = recognize
+        self.previewStop = previewStop
         self.acquireOwnership = acquireOwnership; self.releaseOwnership = releaseOwnership
     }
 
@@ -167,12 +170,14 @@ final class LocalLiveDictationSession {
         }
         stoppedTime = stopTime
         phase = .finalizing; finalRequested = true; onUpdate?()
-        if !isBusy { runFinal() }
+        // The running preview is discarded anyway; its Task starts the final once it has returned.
+        if isBusy { previewStop.set(true) } else { runFinal() }
     }
 
     private func runFinal() {
         guard finalRequested, !isBusy, !cancelled else { return }
         finalRequested = false; isBusy = true
+        previewStop.set(false)
         didLogFinalSkip = false
         finalCharCount = 0
         let samples = audio, thisAttempt = attempt

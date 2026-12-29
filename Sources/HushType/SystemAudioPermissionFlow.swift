@@ -42,7 +42,7 @@ enum SystemAudioPermissionFlow {
     private static func resetStaleScreenCaptureEntries() {
         let task = Process()
         task.executableURL = URL(fileURLWithPath: "/usr/bin/tccutil")
-        task.arguments = ["reset", "ScreenCapture", "com.felix.hushtype"]
+        task.arguments = ["reset", "ScreenCapture", Bundle.main.bundleIdentifier ?? "com.felix.hushtype"]
         do {
             try task.run()
             task.waitUntilExit()

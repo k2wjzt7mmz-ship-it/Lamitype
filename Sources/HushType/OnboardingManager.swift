@@ -157,7 +157,7 @@ enum OnboardingManager {
     private static func resetStaleAccessibilityEntries() -> Bool {
         let task = Process()
         task.executableURL = URL(fileURLWithPath: "/usr/bin/tccutil")
-        task.arguments = ["reset", "Accessibility", "com.felix.hushtype"]
+        task.arguments = ["reset", "Accessibility", Bundle.main.bundleIdentifier ?? "com.felix.hushtype"]
         do {
             try task.run()
             task.waitUntilExit()

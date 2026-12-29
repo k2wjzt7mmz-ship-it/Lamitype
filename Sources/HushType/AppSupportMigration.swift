@@ -114,9 +114,15 @@ extension FileManager: AppSupportFileManaging {}
 
 enum AppSupportMigrator {
     static func productionRoots(in applicationSupport: URL) -> (old: URL, new: URL) {
-        (
-            applicationSupport.appendingPathComponent("HushType", isDirectory: true),
-            applicationSupport.appendingPathComponent("Lamitype", isDirectory: true)
+        // A trial build keeps its own files: launching clears the Eval session of whichever app owns the folder.
+        let suffix = switch Bundle.main.bundleIdentifier?.split(separator: ".").last {
+        case "lamitype-echodraft": "-EchoDraft"
+        case "lamitype-echodraft-2": "-EchoDraft-2"
+        default: ""
+        }
+        return (
+            applicationSupport.appendingPathComponent("HushType" + suffix, isDirectory: true),
+            applicationSupport.appendingPathComponent("Lamitype" + suffix, isDirectory: true)
         )
     }
 
