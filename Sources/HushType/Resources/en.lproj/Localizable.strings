@@ -374,6 +374,14 @@
 
 "alert.file_create.dictionary.message" = "Failed to create the dictionary file at:\n%1$@";
 
+/* Shown when asr_context.txt could not be created/opened. */
+
+"alert.file_create.context_prompt.title" = "Could not open context prompt file";
+
+/* Argument 1 is a filesystem path and remains untouched. */
+
+"alert.file_create.context_prompt.message" = "Failed to create the context prompt file at:\n%1$@";
+
 /* Shown when polish_rules.txt could not be created/opened. */
 
 "alert.file_create.polish.title" = "Could not open Polish instructions";
@@ -1513,6 +1521,18 @@
 
 /* Dictation customized dictionary row label. */
 "settings.dictation.dictionary" = "Custom dictionary";
+
+/* Dictation context prompt file row label. */
+
+"settings.dictation.context_prompt" = "Context prompt file";
+
+/* Dictation context prompt status when no usable file exists. */
+
+"settings.dictation.context_prompt.empty" = "Not set. Applies to local dictation and captions.";
+
+/* Dictation context prompt status with the loaded character count. */
+
+"settings.dictation.context_prompt.characters" = "%1$ld / 500 characters. Applies to local dictation and captions.";
 
 /* Dictation customized dictionary behavior note. */
 

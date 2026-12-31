@@ -374,6 +374,14 @@
 
 "alert.file_create.dictionary.message" = "無法在以下位置建立字典檔案：\n%1$@";
 
+/* Shown when asr_context.txt could not be created/opened. */
+
+"alert.file_create.context_prompt.title" = "無法開啟前文提示檔";
+
+/* Argument 1 is a filesystem path and remains untouched. */
+
+"alert.file_create.context_prompt.message" = "無法在以下位置建立前文提示檔：\n%1$@";
+
 /* Shown when polish_rules.txt could not be created/opened. */
 
 "alert.file_create.polish.title" = "無法開啟校對指示";
@@ -1513,6 +1521,18 @@
 
 /* 語音輸入自訂字典列標籤。 */
 "settings.dictation.dictionary" = "自訂字典";
+
+/* Dictation context prompt file row label. */
+
+"settings.dictation.context_prompt" = "前文提示檔";
+
+/* Dictation context prompt status when no usable file exists. */
+
+"settings.dictation.context_prompt.empty" = "尚未設定，套用於本機聽寫與字幕。";
+
+/* Dictation context prompt status with the loaded character count. */
+
+"settings.dictation.context_prompt.characters" = "%1$ld / 500 字元，套用於本機聽寫與字幕。";
 
 /* 語音輸入自訂字典行為說明。 */
 

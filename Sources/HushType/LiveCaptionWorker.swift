@@ -132,7 +132,8 @@ actor LiveCaptionWorker {
             audio: samplesBuffer,
             sampleRate: Self.sampleRate,
             language: language,
-            maxTokens: maxTokens
+            maxTokens: maxTokens,
+            context: AsrContext.current()
         )
 
         log.info("forceSplit emitted segment, duration=\(duration, privacy: .public)s, chars=\(text.count, privacy: .public)")
@@ -180,7 +181,8 @@ actor LiveCaptionWorker {
             audio: audioSlice,
             sampleRate: Self.sampleRate,
             language: language,
-            maxTokens: maxTokens
+            maxTokens: maxTokens,
+            context: AsrContext.current()
         )
 
         log.info("emitSegment duration=\(duration, privacy: .public)s chars=\(text.count, privacy: .public)")
