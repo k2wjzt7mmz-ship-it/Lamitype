@@ -39,6 +39,10 @@ enum AppSupportPaths {
         rootURL.appendingPathComponent("dictionary.txt")
     }
 
+    static var asrContextFileURL: URL {
+        rootURL.appendingPathComponent("asr_context.txt")
+    }
+
     static func promptOverrideURL(filename: String) -> URL {
         rootURL.appendingPathComponent(filename)
     }

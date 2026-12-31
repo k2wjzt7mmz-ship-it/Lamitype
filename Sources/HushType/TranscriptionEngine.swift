@@ -345,7 +345,8 @@ final class Qwen3TranscriptionEngine: TranscriptionEngine {
         let rawText = model.transcribe(
             audio: audio,
             sampleRate: 16000,
-            language: language
+            language: language,
+            context: AsrContext.current()
         )
 
         let asrElapsed = CFAbsoluteTimeGetCurrent() - startTime

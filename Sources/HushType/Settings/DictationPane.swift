@@ -42,6 +42,7 @@ final class DictationSettingsModel: ObservableObject {
     }
 
     @Published private(set) var dictionaryStatus = ""
+    @Published private(set) var contextPromptStatus = ""
 
     private let onSwitchEngine: (AppConfig.DictationEngine) -> Void
     private let previewController: LocalLivePreviewController
@@ -60,6 +61,7 @@ final class DictationSettingsModel: ObservableObject {
         numberConversionEnabled = AppConfig.shared.numberConversionEnabled
         punctuationMode = AppConfig.shared.punctuationMode
         refreshDictionaryStatus()
+        refreshContextPromptStatus()
     }
 
     var openAIRate: Double {
@@ -79,6 +81,7 @@ final class DictationSettingsModel: ObservableObject {
         numberConversionEnabled = AppConfig.shared.numberConversionEnabled
         punctuationMode = AppConfig.shared.punctuationMode
         refreshDictionaryStatus()
+        refreshContextPromptStatus()
     }
 
     func refreshLivePreview() {
@@ -115,6 +118,34 @@ final class DictationSettingsModel: ObservableObject {
         refreshDictionaryStatus()
     }
 
+    func openContextPrompt() {
+        let url = AppSupportPaths.asrContextFileURL
+        let fm = FileManager.default
+        if !fm.fileExists(atPath: url.path) {
+            do {
+                try fm.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+                try "".write(to: url, atomically: true, encoding: .utf8)
+            } catch {
+                let alert = NSAlert()
+                alert.messageText = L10n.string(
+                    "alert.file_create.context_prompt.title",
+                    fallback: "Could not open context prompt file"
+                )
+                alert.informativeText = L10n.format(
+                    "alert.file_create.context_prompt.message",
+                    "Failed to create the context prompt file at:\n%1$@",
+                    arguments: [url.path]
+                )
+                alert.alertStyle = .warning
+                alert.addButton(withTitle: L10n.string("common.button.ok", fallback: "OK"))
+                alert.runModal()
+                return
+            }
+        }
+        NSWorkspace.shared.open(url)
+        refreshContextPromptStatus()
+    }
+
     private func refreshDictionaryStatus() {
         let count = DictionaryReplacer.entryCount
         dictionaryStatus = L10n.plural(
@@ -122,6 +153,21 @@ final class DictationSettingsModel: ObservableObject {
             count,
             fallback: count == 1 ? "%ld entry. Applies to every engine." : "%ld entries. Applies to every engine."
         )
+    }
+
+    private func refreshContextPromptStatus() {
+        if let context = AsrContext.current() {
+            contextPromptStatus = L10n.format(
+                "settings.dictation.context_prompt.characters",
+                "%1$ld / 500 characters. Applies to local dictation and captions.",
+                arguments: [context.count]
+            )
+        } else {
+            contextPromptStatus = L10n.string(
+                "settings.dictation.context_prompt.empty",
+                fallback: "Not set. Applies to local dictation and captions."
+            )
+        }
     }
 }
 
@@ -250,6 +296,13 @@ struct DictationPane: View {
                     SettingsNote(model.dictionaryStatus)
                 } open: {
                     model.openDictionary()
+                }
+
+                FileSettingRow(title: L10n.string("settings.dictation.context_prompt", fallback: "Context prompt file"),
+                               url: AppSupportPaths.asrContextFileURL) {
+                    SettingsNote(model.contextPromptStatus)
+                } open: {
+                    model.openContextPrompt()
                 }
             }
         }

@@ -1,0 +1,288 @@
+{
+  "entities": {
+    "requirement.app_support_continuity": {
+      "verifier_files": {
+        "Tests/HushTypeTests/AppSupportMigrationTests.swift": {
+          "content_hash": "91b631e080f0e2507f23f802938bc5ff2a873d71889701b114c74b2bf1e5bfb0"
+        }
+      }
+    },
+    "requirement.asr_context_prompt": {
+      "verifier_files": {
+        "Tests/HushTypeTests/ContextPromptTests.swift": {
+          "content_hash": "7359b0ff161ce4a6cabfb08faecec26451198283502b3128bfda4bd591d30ed7"
+        },
+        "Tests/HushTypeTests/DecoderParityTests.swift": {
+          "content_hash": "e21e80383f779674eb40f2a81ecbdfe266a606ce8b29c2ddae5a583c78336662"
+        }
+      }
+    },
+    "requirement.custom_dictionary": {
+      "verifier_files": {
+        "Tests/HushTypeTests/DictionaryReplacerTests.swift": {
+          "content_hash": "adfcb77804baefcd4ec82142f030d1f45661bc376a1a1f27f0ae0979785c5e90"
+        }
+      }
+    },
+    "requirement.dictation_to_cursor": {
+      "verifier_files": {
+        "Tests/HushTypeTests/AudioCaptureServiceTests.swift": {
+          "content_hash": "743231d805b74ed857f1e0201402f1dd3732a1e12e6e31db086f319331f57132"
+        },
+        "Tests/HushTypeTests/DictationPostProcessorTests.swift": {
+          "content_hash": "59db34d0a17ef298f1830250219c7922e0118bb69171e82550b0e05fbf5c57c0"
+        },
+        "Tests/HushTypeTests/LocalASRIntegrationTests.swift": {
+          "content_hash": "156a38b0da926b0a8e67544efc057b4315ad3b54d35b417c2a160ec24a7af9c0"
+        }
+      }
+    },
+    "requirement.eval_mode_review": {
+      "verifier_files": {
+        "Tests/HushTypeTests/EvalExportTests.swift": {
+          "content_hash": "1c979ea86269c53a98ba035032238946bcf32ff9c38810521089c84cfa7c2f6e"
+        },
+        "Tests/HushTypeTests/EvalStoreTests.swift": {
+          "content_hash": "5c299f116cb34f083a7c8bc10f8ed1f3599b569e7a603c4a60bcdbee25727b41"
+        }
+      }
+    },
+    "requirement.live_captioning": {
+      "verifier_files": {
+        "Tests/HushTypeTests/LiveCaptionManagerRestartTests.swift": {
+          "content_hash": "2660b6d5b9f5466ca3fe94089ed9125adb09cae01627221042013c269cf892d5"
+        },
+        "Tests/HushTypeTests/LocalLiveDictationTests.swift": {
+          "content_hash": "16cfa91992ebe167df3dbf0739db6c8de137cf066f02e94c25a50800b0bd83d3"
+        }
+      }
+    },
+    "requirement.text_polish": {
+      "verifier_files": {
+        "Tests/HushTypeTests/TextPolisherContractTests.swift": {
+          "content_hash": "79f05541a156a39fe33cddd1a30d4ccf6760d77c81a510b47ae61a47b112aafd"
+        }
+      }
+    },
+    "requirement.text_translation": {
+      "verifier_files": {
+        "Tests/HushTypeTests/TranslationManagerTests.swift": {
+          "content_hash": "37906011b3405fca3241c74ac6a66fd61347fe66e93dfe3893c4f5e464a7be5d"
+        }
+      }
+    },
+    "constraint.cloud_opt_in": {
+      "verifier_files": {
+        "Tests/HushTypeTests/CloudDictationPolicyTests.swift": {
+          "content_hash": "1907610c959ce9ee10f134b3db7a9ef145356e19eb74448ec193ceb5e2e91353"
+        },
+        "Tests/HushTypeTests/CloudSettingsTests.swift": {
+          "content_hash": "1384fa52570dadd18ec737e150dfb000f80baa1acf44bb7544faa4b035eac1ba"
+        }
+      }
+    },
+    "constraint.single_support_root": {
+      "verifier_files": {
+        "Tests/HushTypeTests/AppSupportMigrationTests.swift": {
+          "content_hash": "91b631e080f0e2507f23f802938bc5ff2a873d71889701b114c74b2bf1e5bfb0"
+        }
+      }
+    },
+    "invariant.asr_context_file_contract": {
+      "verifier_files": {
+        "Tests/HushTypeTests/ContextPromptTests.swift": {
+          "content_hash": "7359b0ff161ce4a6cabfb08faecec26451198283502b3128bfda4bd591d30ed7"
+        }
+      }
+    },
+    "invariant.atomic_local_model_switch": {
+      "verifier_files": {
+        "Tests/HushTypeTests/LocalModelSwitchTests.swift": {
+          "content_hash": "562bf49c91ce2c084c04cd3d2c3ad08bd252a20270118b2b75e9124a1f67e3b2"
+        },
+        "Tests/HushTypeTests/TranscriptionEngineLoadEpochTests.swift": {
+          "content_hash": "75742bf0ad956b7d37fdc263f86a962665f20a272a2cf0e9f3dc685c8dc90b3b"
+        }
+      }
+    },
+    "invariant.custom_dictionary_hot_reload": {
+      "verifier_files": {
+        "Tests/HushTypeTests/DictionaryReplacerTests.swift": {
+          "content_hash": "adfcb77804baefcd4ec82142f030d1f45661bc376a1a1f27f0ae0979785c5e90"
+        }
+      }
+    },
+    "invariant.live_recognition_complete_only": {
+      "verifier_files": {
+        "Tests/HushTypeTests/LiveQwenIntegrationTests.swift": {
+          "content_hash": "add67c952ea25262f3d53251c7375ff95fe0aea477416ec0c8e0b52f3f79560e"
+        },
+        "Tests/HushTypeTests/LocalLiveDictationTests.swift": {
+          "content_hash": "16cfa91992ebe167df3dbf0739db6c8de137cf066f02e94c25a50800b0bd83d3"
+        }
+      }
+    },
+    "invariant.postprocess_order": {
+      "verifier_files": {
+        "Tests/HushTypeTests/DictationPostProcessorTests.swift": {
+          "content_hash": "59db34d0a17ef298f1830250219c7922e0118bb69171e82550b0e05fbf5c57c0"
+        }
+      }
+    },
+    "invariant.support_root_frozen": {
+      "verifier_files": {
+        "Tests/HushTypeTests/AppSupportMigrationTests.swift": {
+          "content_hash": "91b631e080f0e2507f23f802938bc5ff2a873d71889701b114c74b2bf1e5bfb0"
+        }
+      }
+    },
+    "operation.app_config::stamp_fresh_install_defaults": {
+      "verifier_files": {
+        "Tests/HushTypeTests/FreshInstallDefaultsTests.swift": {
+          "content_hash": "2ac06809582942b22a3f89b16670c4b27103e822b9491e7f7a84923dfa5538c2"
+        }
+      }
+    },
+    "operation.app_support::migrate_support_root": {
+      "verifier_files": {
+        "Tests/HushTypeTests/AppSupportMigrationTests.swift": {
+          "content_hash": "91b631e080f0e2507f23f802938bc5ff2a873d71889701b114c74b2bf1e5bfb0"
+        }
+      }
+    },
+    "operation.asr_context::current_prompt": {
+      "verifier_files": {
+        "Tests/HushTypeTests/ContextPromptTests.swift": {
+          "content_hash": "7359b0ff161ce4a6cabfb08faecec26451198283502b3128bfda4bd591d30ed7"
+        }
+      }
+    },
+    "operation.audio_capture::capture_dictation": {
+      "verifier_files": {
+        "Tests/HushTypeTests/AudioCaptureServiceTests.swift": {
+          "content_hash": "743231d805b74ed857f1e0201402f1dd3732a1e12e6e31db086f319331f57132"
+        }
+      }
+    },
+    "operation.dictation_engines::load_local_model": {
+      "verifier_files": {
+        "Tests/HushTypeTests/TranscriptionEngineLoadEpochTests.swift": {
+          "content_hash": "75742bf0ad956b7d37fdc263f86a962665f20a272a2cf0e9f3dc685c8dc90b3b"
+        }
+      }
+    },
+    "operation.dictation_engines::switch_local_model": {
+      "verifier_files": {
+        "Tests/HushTypeTests/LocalModelSwitchIntegrationTests.swift": {
+          "content_hash": "d8ae298fe96684d3162a5a56887275761043409fd961d765483c937f273997fa"
+        },
+        "Tests/HushTypeTests/LocalModelSwitchTests.swift": {
+          "content_hash": "562bf49c91ce2c084c04cd3d2c3ad08bd252a20270118b2b75e9124a1f67e3b2"
+        }
+      }
+    },
+    "operation.dictation_engines::transcribe_dictation": {
+      "verifier_files": {
+        "Tests/HushTypeTests/CloudDictationIntegrationTests.swift": {
+          "content_hash": "8e1dff65f7c237d52de0f6493ba1cb8a5dda596e85b6918b01c351bf5a9337e6"
+        },
+        "Tests/HushTypeTests/LocalASRIntegrationTests.swift": {
+          "content_hash": "156a38b0da926b0a8e67544efc057b4315ad3b54d35b417c2a160ec24a7af9c0"
+        }
+      }
+    },
+    "operation.eval_mode::record_eval_sample": {
+      "verifier_files": {
+        "Tests/HushTypeTests/EvalStoreTests.swift": {
+          "content_hash": "5c299f116cb34f083a7c8bc10f8ed1f3599b569e7a603c4a60bcdbee25727b41"
+        }
+      }
+    },
+    "operation.live_captions::recognize_utterance": {
+      "verifier_files": {
+        "Tests/HushTypeTests/LiveQwenIntegrationTests.swift": {
+          "content_hash": "add67c952ea25262f3d53251c7375ff95fe0aea477416ec0c8e0b52f3f79560e"
+        },
+        "Tests/HushTypeTests/LocalLiveDictationTests.swift": {
+          "content_hash": "16cfa91992ebe167df3dbf0739db6c8de137cf066f02e94c25a50800b0bd83d3"
+        }
+      }
+    },
+    "operation.live_captions::start_captioning": {
+      "verifier_files": {
+        "Tests/HushTypeTests/LiveCaptionManagerRestartTests.swift": {
+          "content_hash": "2660b6d5b9f5466ca3fe94089ed9125adb09cae01627221042013c269cf892d5"
+        }
+      }
+    },
+    "operation.live_captions::stop_captioning": {
+      "verifier_files": {
+        "Tests/HushTypeTests/LiveCaptionManagerRestartTests.swift": {
+          "content_hash": "2660b6d5b9f5466ca3fe94089ed9125adb09cae01627221042013c269cf892d5"
+        }
+      }
+    },
+    "operation.polish_translation::polish_selection": {
+      "verifier_files": {
+        "Tests/HushTypeTests/TextPolisherContractTests.swift": {
+          "content_hash": "79f05541a156a39fe33cddd1a30d4ccf6760d77c81a510b47ae61a47b112aafd"
+        }
+      }
+    },
+    "operation.polish_translation::translate_selection": {
+      "verifier_files": {
+        "Tests/HushTypeTests/TranslationManagerTests.swift": {
+          "content_hash": "37906011b3405fca3241c74ac6a66fd61347fe66e93dfe3893c4f5e464a7be5d"
+        }
+      }
+    },
+    "operation.post_processing::apply_dictation_postprocessing": {
+      "verifier_files": {
+        "Tests/HushTypeTests/ChineseConverterTests.swift": {
+          "content_hash": "f9862d19a84c5d8dbb340f90414ada5d6a2c9ab878901ffe032376741bec77f7"
+        },
+        "Tests/HushTypeTests/DictationPostProcessorTests.swift": {
+          "content_hash": "59db34d0a17ef298f1830250219c7922e0118bb69171e82550b0e05fbf5c57c0"
+        }
+      }
+    },
+    "operation.post_processing::replace_dictionary": {
+      "verifier_files": {
+        "Tests/HushTypeTests/DictionaryReplacerTests.swift": {
+          "content_hash": "adfcb77804baefcd4ec82142f030d1f45661bc376a1a1f27f0ae0979785c5e90"
+        }
+      }
+    },
+    "operation.settings_ui::open_user_file": {
+      "verifier_files": {
+        "Tests/HushTypeTests/SettingsPanesSnapshotTests.swift": {
+          "content_hash": "533cbaef7e0951ac64bc888cbaa1465d1b853588a43a2bcd4ee0736e48b10fcd"
+        }
+      }
+    },
+    "operation.text_insertion::insert_text": {
+      "verifier_files": {
+        "Tests/HushTypeTests/LiveInsertionTargetTests.swift": {
+          "content_hash": "0d409e41c30d2a8752234e9f206a8718998233e22ba8b52b0487987da7a25c62"
+        },
+        "Tests/HushTypeTests/LivePasteGateTests.swift": {
+          "content_hash": "1f6f3cb9c22de672ea6ec5b77a4c6ede040fe19ccef326dd48a91dec2de4c151"
+        }
+      }
+    },
+    "flow.app_launch_flow": {
+      "verifier_files": {
+        "Tests/HushTypeTests/AppSupportMigrationTests.swift": {
+          "content_hash": "91b631e080f0e2507f23f802938bc5ff2a873d71889701b114c74b2bf1e5bfb0"
+        }
+      }
+    },
+    "flow.live_caption_flow": {
+      "verifier_files": {
+        "Tests/HushTypeTests/LiveCaptionManagerRestartTests.swift": {
+          "content_hash": "2660b6d5b9f5466ca3fe94089ed9125adb09cae01627221042013c269cf892d5"
+        }
+      }
+    }
+  }
+}

@@ -2816,6 +2816,7 @@ extension AppDelegate {
         let session = LocalLiveDictationSession(capture: audioCapture, previewStop: previewStop) { [weak engine = localEngine] samples in
             guard let model = engine?.loadedModel else { throw LiveRecognitionError.unavailable }
             return try LiveQwenRecognizer(model: model, tokenizer: try tokenizer.load()).transcribe(audio: samples, language: language, maxTokens: 1024,
+                                                                                                               context: AsrContext.current(),
                                                                                                                shouldStop: { previewStop.isStopped })
         }
         let target = LiveInsertionTarget(stageLog: session.stageLog)

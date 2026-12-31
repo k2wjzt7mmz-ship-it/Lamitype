@@ -16,6 +16,7 @@ import XCTest
 final class DecoderParityTests: XCTestCase {
     private static let tokenLimit = 1024
     private static let languages: [String?] = [nil, "chinese", "english"]
+    private static let context = "Lamitype decoder parity context: 晉八, 金巴"
 
     func testStandardAndLiveGiveTheSameText() async throws {
         let env = ProcessInfo.processInfo.environment
@@ -55,9 +56,9 @@ final class DecoderParityTests: XCTestCase {
             for clip in clips {
                 let audio = try load16kMono(clip)
                 for language in Self.languages {
-                    let standard = model.transcribe(audio: audio, sampleRate: 16000, language: language, maxTokens: Self.tokenLimit)
+                    let standard = model.transcribe(audio: audio, sampleRate: 16000, language: language, maxTokens: Self.tokenLimit, context: Self.context)
                     let live = try await LocalLiveInference.run {
-                        try recognizer.transcribe(audio: audio, language: language, maxTokens: Self.tokenLimit)
+                        try recognizer.transcribe(audio: audio, language: language, maxTokens: Self.tokenLimit, context: Self.context)
                     }
                     XCTAssertEqual(live.text, standard,
                                    "\(modelID.split(separator: "/").last ?? "") \(clip.lastPathComponent) language=\(language ?? "auto")")
